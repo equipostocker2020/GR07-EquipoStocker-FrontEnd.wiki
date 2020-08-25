@@ -1,0 +1,2 @@
+Welcome to the GR07-EquipoStocker-FrontEnd wiki!
+<a href="https://ibb.co/GJXzW5n"><img src="https://i.ibb.co/rtgDxwF/Captura-de-pantalla-de-2020-08-22-14-04-44.png" alt="Captura-de-pantalla-de-2020-08-22-14-04-44" border="0"></a>
