@@ -18,3 +18,4 @@ El proyecto Angular se deja disponible y consume directamente un API-REST, en es
 * [Como funciona Angular](https://github.com/equipostocker2020/GR07-EquipoStocker-FrontEnd/wiki/Como-funciona-Angular)
 * [Circuito Frontend explicado](https://github.com/equipostocker2020/GR07-EquipoStocker-FrontEnd/wiki/Circuito-Frontend-explicado)
 * [Login](https://github.com/equipostocker2020/GR07-EquipoStocker-FrontEnd/wiki/login)
+* [Dashboard](https://github.com/equipostocker2020/GR07-EquipoStocker-FrontEnd/wiki/Dashboard)
