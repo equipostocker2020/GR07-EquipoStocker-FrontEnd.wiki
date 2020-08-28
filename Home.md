@@ -85,3 +85,11 @@ Lo importante que debemos saber es que aquí vamos a hacer un include del **app.
 <router-outlet></router-outlet>
 <app-footer></app-footer>
 ```
+
+***
+**Desarrollo de la app Stocker**
+
+Ahora bien, ya sabemos como funciona. Podemos adentrarnos mas al desarrollo del StockerApp.
+Primero hechemos un vistazo como funciona el login.
+
+-login-
