@@ -1,41 +1,51 @@
-En esta pagína lo que se intenta explicar es como se genera un componente de cada modelo proveído por el backend.
-Tambien vamos a explicar cuales son como es que comunicamos los componentes con los servicios.
-La existencia de los modelos en Angular para representar objetos con los mismo atributos que consumiremos.
+En esta pagina lo que se intenta explicar es como se genera un **componente** de cada modulo proveído por el backend.
+También vamos a explicar cuales son como es que comunicamos los componentes con los **servicios** encargados de la conexión con la **API-REST**.
+La existencia de los **models** en Angular para representar objetos con los mismo atributos que consumiremos.
 
-Vamos a explicar como desarrollamos nuestros componentes, es importante antes que nada entender el circuito de como viaja la información. Veremos como nos comunicamos con el API-REST y como procedemos a desarrollar las datos.
-Para entender mejor este procedimiento vamos a poner de ejemplo al model Usuario, a raiz de entender como funciona Usuario los demas modelos son muy similares. Primero vamos a explicar la siguiente imagen para entender dicho circuito. 
+Vamos a explicar como desarrollamos nuestros componentes, es importante antes que nada entender el **circuito** de como viaja la información. Veremos como nos comunicamos con el **API-REST** y como procedemos a desarrollar las datos.
+Para entender mejor este procedimiento vamos a poner de ejemplo al modulo **Usuario**, a raíz de entender como funciona **Usuario**, los demás modulos son muy similares. Primero vamos a explicar la siguiente imagen para entender dicho circuito. 
 
 <a href="https://ibb.co/4VPGYvS"><img src="https://i.ibb.co/XCSg305/Captura.png" alt="Captura" border="0"></a>
 
 _Services_
+_usuario.services_
 
-Tenemos que generar una comunicación entre el API-REST y nuestro proyecto Angular. Para eso generamos archicos ts Services. Estos son encargados de crear los métodos que comunica con el backend, este mismo corre en el puerto 3000, entonces es por ese puerto que recibimos y enviamos los datos.  
+Cada Modulo va a tener un service con la siguiente nomenclatura:
+* **[Nombre_del_modulo].service.ts**:
+
+En este caso inspeccionaremos el servicio de usuario.
+Tenemos que generar una comunicación entre el **API-REST** y nuestro proyecto Angular. Para eso generamos archivos **usuario.services.ts**. Estos son encargados de crear los métodos que se comunican con el **backend**, este mismo corre en el puerto **3000**, entonces es por ese puerto que recibimos y enviamos los datos.  
 
 <a href="https://ibb.co/StMLmwB"><img src="https://i.ibb.co/c6Zm8hQ/Captura-de-pantalla-de-2020-08-28-11-07-08.png" alt="Captura-de-pantalla-de-2020-08-28-11-07-08" border="0"></a>
 
--Model-
-Bien una vez que ya tenemos la comunicación con el backend vamos a explicar que son los Models, estos son representaciones de cada uno de los documentos en la base de datos. Es decir que si tenemos un para usuarios, proveedores, productos y clientes. 
-¿Y para que lo necesitamos? bueno en el paso siguiente vamos a importar estos models para el component adecuado e instanciamos ese método para pasarles los datos tanto de backend como el frontend, en esencia van a actuar como ORM's.
+_Models_
+_usuario.models_
+
+Cada Modulo va a tener un model con la siguiente nomenclatura:
+* **[Nombre_del_modulo].models.ts**:
+
+Bien una vez que ya tenemos la comunicación con el **backend** vamos a explicar que son los **Models**, estos son representaciones de cada uno de los documentos en la base de datos. Es decir que si tenemos un para usuarios, proveedores, productos y clientes. 
+¿Y para que lo necesitamos? bueno en el paso siguiente vamos a importar estos **models** para el component adecuado e instanciamos ese método para pasarles los datos tanto del backend como el frontend, en esencia van a actuar como **ORM's**.
 
 <a href="https://ibb.co/StMLmwB"><img src="https://i.ibb.co/c6Zm8hQ/Captura-de-pantalla-de-2020-08-28-11-07-08.png" alt="Captura-de-pantalla-de-2020-08-28-11-07-08" border="0"></a>
 
+_Components_
 _Usuario.component / Get_
 
-Ahora si, vamos a ir integrando los models necesarios y el service indicado para crear la lógica de la vista.
-Cada componente que creamos es una vista que va asociada al mismo.
-Antes de explicar tenemos que saber que cada modulo (usuarios, proveedores, productos y clientes) vamos a tener 3 componentes.
+Ahora si, vamos a ir integrando los **models** necesarios y el **service** indicado para crear la lógica de la vista.
+Cada componente que creamos es una **vista** que va asociada al mismo.
+Antes de explicar tenemos que saber que cada modulo (usuarios, proveedores, productos y clientes) vamos a tener **tres componentes**.
 
-* **[Nombre_del_modulo].component.ts**: En este componente vamos a listar los datos en una vista, usando en GET del API-REST.
-* **[Actualizar.Nombre_del_modulo.].component.ts**: En este componente vamos a actualizar datos en una vista, usando el PUT del API-REST.
-* **[Cargar.Nombre_del_modulo].component.ts**: En este Componente vamos a insertar datos en una vista, utilizando el POST del API-REST.
-* DELETE : para el delete no vamos a necesitar un componente único.
+* **[Nombre_del_modulo].component.ts**: En este componente vamos a listar los datos en una vista, usando en **GET** del API-REST.
+* **[Actualizar.Nombre_del_modulo.].component.ts**: En este componente vamos a actualizar datos en una vista, usando el **PUT** del API-REST.
+* **[Cargar.Nombre_del_modulo].component.ts**: En este Componente vamos a insertar datos en una vista, utilizando el **POST** del API-REST.
+* **Delete** : para el **DELETE** no vamos a necesitar un componente único.
 
 Así es son tres componentes para cada modulo. 
 El caso de Usuario su componente **cargar** va a ser el **Register** es la única particularidad que tiene el modulo Usuario. Este Register lo vamos a percibir en el login si no tenemos usuario creado. pero ya vamos a explicar esa parte en otro capitulo.
 
-Teniendo en claro esta reglas vamos a ver el **componente usuario** simplemente este se va encargar de hacer una lista de modelos de tipo Usuario y listarlos en una vista, dando el acceso de poder eliminar y actualizar en forma de botón. Cuando ese evento que provoca el botón ocurra va a dirigirse a otro component. Pero en el caso del delete no es necesario, ya tiene el método para eliminar en este mismo componente.
-Otro importante que debemos tener en cuenta es que los datos van a ser guardados en el Storage, pero para eso es necesario que el mismo haga un login, pero ya lo explicaremos.
-Y también no menos importare, tenemos un método buscar que consume del API-REST a través del service para hacer una búsqueda de componentes en el listar.
+Teniendo en claro esta reglas vamos a ver el **componente usuario** simplemente este se va encargar de hacer una lista de modelos de tipo **Usuario** y **listarlos** en una vista, dando el acceso de poder **eliminar** y **actualizar** en forma de botón. Cuando ese evento que provoca el botón ocurra va a dirigirse a otro component. Pero en el caso del **Delete** no es necesario, ya tiene el método para eliminar en este mismo componente.
+Y también no menos importare, tenemos un método buscar que consume del **API-REST** a través del **service** para hacer una **búsqueda** de componentes en el listar.
 
 <a href="https://ibb.co/8rMZb8J"><img src="https://i.ibb.co/WknJ0KQ/Captura-de-pantalla-de-2020-08-28-11-34-00.png" alt="Captura-de-pantalla-de-2020-08-28-11-34-00" border="0"></a>
 
@@ -43,6 +53,7 @@ _resgister.component / Post_
 
 Como ya mencionamos antes este modulo usuario es el que el Post se llama Registrar, porque lo definimos asi, los demas van a llamarse cargar-[Nombre_del_modulo].component.
 Ya vimos el primer circuito completo para el GET, ahora vamos hacer lo mismo para el register llamando al model indicado y el servicio para el usuario. Asi podemos crear la vista que contenga un formulario para cargar los datos, mandarselo al API-REST y que el mismo haga el POST en la BBDD.
+El nuevo Usuario generado sera almacenado en el Storage. Para almacenar los datos en cache del navegador y poder ir de vista en vista sin perder los datos del usuario en el uso de la app.
 
 <a href="https://ibb.co/K098DCs"><img src="https://i.ibb.co/GxVr9gM/Captura-de-pantalla-de-2020-08-28-11-52-18.png" alt="Captura-de-pantalla-de-2020-08-28-11-52-18" border="0"></a>
 
@@ -50,7 +61,8 @@ _actualizar-usuario.component / Put_
 
 Ahora vamos a ver como actualizamos los datos en caso de que precisemos una modificación. 
 En el usuario.component encargado de listar los usuarios, cada fila de la tabla perteneciente a un objeto Usuario tiene en su ultima columna dos botones, el verde es el actualizar, al presionarlo genera un evento que cargar los datos de la lista y los manda al component.actualizar y automáticamente genera una vista que carga un formulario con los datos de el Usuario para hacer la modificación.
-Al aceptar la modificación de formulario, este manda el Usuario modificado al servicio que se encarga de enviarlo al API-REST para hacer la persistencia en la BBDD MongoDB. 
+Al aceptar la modificación de formulario, este manda el Usuario modificado al servicio que se encarga de enviarlo al API-REST para hacer la persistencia en la BBDD MongoDB.
+También se van a resetear los datos almacenados en el Storage por los nuevos modificados.
 
 <a href="https://ibb.co/jftVbmg"><img src="https://i.ibb.co/DWdGzh5/Captura-de-pantalla-de-2020-08-28-12-00-35.png" alt="Captura-de-pantalla-de-2020-08-28-12-00-35" border="0"></a>
 
