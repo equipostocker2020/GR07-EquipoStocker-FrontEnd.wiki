@@ -7,7 +7,7 @@ Para entender mejor este procedimiento vamos a poner de ejemplo al modulo **Usua
 
 <a href="https://ibb.co/4VPGYvS"><img src="https://i.ibb.co/XCSg305/Captura.png" alt="Captura" border="0"></a>
 
-_Services_
+_**Services**/_
 _usuario.services_
 
 Cada Modulo va a tener un service con la siguiente nomenclatura:
@@ -18,7 +18,7 @@ Tenemos que generar una comunicación entre el **API-REST** y nuestro proyecto A
 
 <a href="https://ibb.co/StMLmwB"><img src="https://i.ibb.co/c6Zm8hQ/Captura-de-pantalla-de-2020-08-28-11-07-08.png" alt="Captura-de-pantalla-de-2020-08-28-11-07-08" border="0"></a>
 
-_Models_
+_**Models**/_
 _usuario.models_
 
 Cada Modulo va a tener un model con la siguiente nomenclatura:
@@ -29,7 +29,7 @@ Bien una vez que ya tenemos la comunicación con el **backend** vamos a explicar
 
 <a href="https://ibb.co/StMLmwB"><img src="https://i.ibb.co/c6Zm8hQ/Captura-de-pantalla-de-2020-08-28-11-07-08.png" alt="Captura-de-pantalla-de-2020-08-28-11-07-08" border="0"></a>
 
-_Components_
+_**Components**/_
 _Usuario.component / Get_
 
 Ahora si, vamos a ir integrando los **models** necesarios y el **service** indicado para crear la lógica de la vista.
@@ -46,29 +46,32 @@ El caso de Usuario su componente **cargar** va a ser el **Register** es la únic
 
 Teniendo en claro esta reglas vamos a ver el **componente usuario** simplemente este se va encargar de hacer una lista de modelos de tipo **Usuario** y **listarlos** en una vista, dando el acceso de poder **eliminar** y **actualizar** en forma de botón. Cuando ese evento que provoca el botón ocurra va a dirigirse a otro component. Pero en el caso del **Delete** no es necesario, ya tiene el método para eliminar en este mismo componente.
 Y también no menos importare, tenemos un método buscar que consume del **API-REST** a través del **service** para hacer una **búsqueda** de componentes en el listar.
+Todo los **errores** son manejados tanto del lado del **Angular** como del **API-REST** del tipo **Http**.
 
 <a href="https://ibb.co/8rMZb8J"><img src="https://i.ibb.co/WknJ0KQ/Captura-de-pantalla-de-2020-08-28-11-34-00.png" alt="Captura-de-pantalla-de-2020-08-28-11-34-00" border="0"></a>
 
 _resgister.component / Post_
 
-Como ya mencionamos antes este modulo usuario es el que el Post se llama Registrar, porque lo definimos asi, los demas van a llamarse cargar-[Nombre_del_modulo].component.
-Ya vimos el primer circuito completo para el GET, ahora vamos hacer lo mismo para el register llamando al model indicado y el servicio para el usuario. Asi podemos crear la vista que contenga un formulario para cargar los datos, mandarselo al API-REST y que el mismo haga el POST en la BBDD.
-El nuevo Usuario generado sera almacenado en el Storage. Para almacenar los datos en cache del navegador y poder ir de vista en vista sin perder los datos del usuario en el uso de la app.
+Como ya mencionamos antes este modulo usuario es el que el **Post** se llama Registrar, porque lo definimos así, los demás van a llamarse **cargar-[Nombre_del_modulo].component**.
+Ya vimos el primer circuito completo para el **GET**, ahora vamos hacer lo mismo para el **register** llamando al **model** indicado y el **servicio** para el **usuario**. Así podemos crear la vista que contenga un formulario para cargar los datos, mandarselo a la **API-REST** y que el mismo haga el **POST** en la **BBDD**.
+El nuevo Usuario generado sera almacenado en el **Storage**. Para almacenar los datos en cache del navegador y poder ir de vista en vista sin perder los datos del Usuario en el uso de la app.
+Todos los campos obligatorios del formulario y el mismo formulario son administrados por ciertos **manejadores de errores** tanto del lado del **Agngular** como los errores que provienen del **API-REST**, errores de tipo **Http**.
 
 <a href="https://ibb.co/K098DCs"><img src="https://i.ibb.co/GxVr9gM/Captura-de-pantalla-de-2020-08-28-11-52-18.png" alt="Captura-de-pantalla-de-2020-08-28-11-52-18" border="0"></a>
 
 _actualizar-usuario.component / Put_
 
 Ahora vamos a ver como actualizamos los datos en caso de que precisemos una modificación. 
-En el usuario.component encargado de listar los usuarios, cada fila de la tabla perteneciente a un objeto Usuario tiene en su ultima columna dos botones, el verde es el actualizar, al presionarlo genera un evento que cargar los datos de la lista y los manda al component.actualizar y automáticamente genera una vista que carga un formulario con los datos de el Usuario para hacer la modificación.
-Al aceptar la modificación de formulario, este manda el Usuario modificado al servicio que se encarga de enviarlo al API-REST para hacer la persistencia en la BBDD MongoDB.
-También se van a resetear los datos almacenados en el Storage por los nuevos modificados.
+En el **usuario.component** encargado de **listar** los usuarios, cada fila de la tabla perteneciente a un objeto **Usuario** tiene en su ultima columna dos **botones**, el **botón verde** es el **actualizar**, al presionarlo genera un **evento** que cargar los datos de la lista y los manda al **component.actualizar** y automáticamente genera una vista que carga un formulario con los datos de el Usuario para hacer la modificación.
+Al aceptar la modificación de formulario, este manda el Usuario modificado al servicio que se encarga de enviarlo al **API-REST** para hacer la persistencia en la **BBDD MongoDB**.
+También se van a resetear los datos almacenados en el **Storage** por los nuevos modificados.
+Todos los campos obligatorios y que nos e pueden repetir son administrados por ciertos manejadores de **errores** proveniente tanto del **API-REST** del tipo **http** y como del **Angular**.
 
 <a href="https://ibb.co/jftVbmg"><img src="https://i.ibb.co/DWdGzh5/Captura-de-pantalla-de-2020-08-28-12-00-35.png" alt="Captura-de-pantalla-de-2020-08-28-12-00-35" border="0"></a>
 
 _Delete_
 
-Finalmente veremos el Delete. El mismo se encuentra en el usuario.component. Sabemos que la vista de este componente tiene dos botones, el boton rojo es encargado de generar el evernto para eliminar esa fila. Manadando el ID del usuario al servicio que se encarga que enviarselo al API-REST para su devida eliminacion de datos.
+Finalmente veremos el **Delete**. El mismo se encuentra en el **usuario.component**. Sabemos que la vista de este componente tiene dos botones, el **boton rojo** es encargado de generar el **evento** para eliminar esa fila. Mandando el **ID** del usuario al servicio que se encarga que enviarserlo al **API-REST** para su debida eliminación de datos.
 
 ```
  borrarUsuario(usuario: Usuario) {
@@ -94,5 +97,5 @@ Finalmente veremos el Delete. El mismo se encuentra en el usuario.component. Sab
   }
 ```
 
-Es asi como se completa el circuito. Repasando toda la lógica necesaria para hacer un ABM.
-Esta logica la vamos a repetir en los demás módulos.
+Es así como se completa el circuito. Repasando toda la lógica necesaria para hacer un **ABM**.
+Esta lógica la vamos a repetir en los demás módulos.
