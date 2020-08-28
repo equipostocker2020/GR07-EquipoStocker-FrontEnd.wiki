@@ -29,6 +29,7 @@ Bien una vez que ya tenemos la comunicación con el **backend** vamos a explicar
 
 <a href="https://ibb.co/StMLmwB"><img src="https://i.ibb.co/c6Zm8hQ/Captura-de-pantalla-de-2020-08-28-11-07-08.png" alt="Captura-de-pantalla-de-2020-08-28-11-07-08" border="0"></a>
 
+
 _**Components**/_
 _Usuario.component / Get_
 
@@ -50,6 +51,8 @@ Todo los **errores** son manejados tanto del lado del **Angular** como del **API
 
 <a href="https://ibb.co/8rMZb8J"><img src="https://i.ibb.co/WknJ0KQ/Captura-de-pantalla-de-2020-08-28-11-34-00.png" alt="Captura-de-pantalla-de-2020-08-28-11-34-00" border="0"></a>
 
+Finalmente podemos acceder a la vista desde nuestro navegador con localhost:4200/usuario
+
 _**Components**/_
 _resgister.component / Post_
 
@@ -60,6 +63,8 @@ Todos los campos obligatorios del formulario y el mismo formulario son administr
 
 <a href="https://ibb.co/K098DCs"><img src="https://i.ibb.co/GxVr9gM/Captura-de-pantalla-de-2020-08-28-11-52-18.png" alt="Captura-de-pantalla-de-2020-08-28-11-52-18" border="0"></a>
 
+Finalmente podemos acceder a la vista desde nuestro navegador con localhost:4200/register
+
 _**Components**/_
 _actualizar-usuario.component / Put_
 
@@ -69,7 +74,10 @@ Al aceptar la modificación de formulario, este manda el Usuario modificado al s
 También se van a resetear los datos almacenados en el **Storage** por los nuevos modificados.
 Todos los campos obligatorios y que nos e pueden repetir son administrados por ciertos manejadores de **errores** proveniente tanto del **API-REST** del tipo **http** y como del **Angular**.
 
+
 <a href="https://ibb.co/jftVbmg"><img src="https://i.ibb.co/DWdGzh5/Captura-de-pantalla-de-2020-08-28-12-00-35.png" alt="Captura-de-pantalla-de-2020-08-28-12-00-35" border="0"></a>
+
+Finalmente podemos acceder a la vista desde nuestro navegador con localhost:4200/actualizar-usuario
 
 _Delete_
 
@@ -100,4 +108,5 @@ Finalmente veremos el **Delete**. El mismo se encuentra en el **usuario.componen
 ```
 
 Es así como se completa el circuito. Repasando toda la lógica necesaria para hacer un **ABM**.
+Así se generan los demás módulos con sus respectivos archivos y rutas.
 Esta lógica la vamos a repetir en los demás módulos.
