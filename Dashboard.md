@@ -1,6 +1,9 @@
-En esta pagina haremos una breve explicación del **Dashboard**
+En esta pagina haremos una breve explicación del **Dashboard**.
+
 ¿Que es el **Dashboear**?
+
 Bien cuando nosotros nos logueamos vamos a entrar al **Dashboard**, que es un componente contenedor de toda la información de la aplicación **centralizandola** para que sea mas **amigable** al usuario final.
+
 En el mismo disponemos de:
 * Perfil: información relevante del usuario logueado.
 * Resumen de Clientes: una lista de los Clientes generados.
