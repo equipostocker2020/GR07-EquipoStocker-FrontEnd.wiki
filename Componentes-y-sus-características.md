@@ -19,7 +19,7 @@ Bien una vez que ya tenemos la comunicación con el backend vamos a explicar que
 
 <a href="https://ibb.co/StMLmwB"><img src="https://i.ibb.co/c6Zm8hQ/Captura-de-pantalla-de-2020-08-28-11-07-08.png" alt="Captura-de-pantalla-de-2020-08-28-11-07-08" border="0"></a>
 
-_Component_
+_Usuario.component / Get_
 
 Ahora si, vamos a ir integrando los models necesarios y el service indicado para crear la lógica de la vista.
 Cada componente que creamos es una vista que va asociada al mismo.
@@ -35,9 +35,52 @@ El caso de Usuario su componente **cargar** va a ser el **Register** es la únic
 
 Teniendo en claro esta reglas vamos a ver el **componente usuario** simplemente este se va encargar de hacer una lista de modelos de tipo Usuario y listarlos en una vista, dando el acceso de poder eliminar y actualizar en forma de botón. Cuando ese evento que provoca el botón ocurra va a dirigirse a otro component. Pero en el caso del delete no es necesario, ya tiene el método para eliminar en este mismo componente.
 Otro importante que debemos tener en cuenta es que los datos van a ser guardados en el Storage, pero para eso es necesario que el mismo haga un login, pero ya lo explicaremos.
-Y también no menos importare, tenemos un método buscar que consume del API-REST para hacer una búsqueda de componentes en el listar.
+Y también no menos importare, tenemos un método buscar que consume del API-REST a través del service para hacer una búsqueda de componentes en el listar.
 
 <a href="https://ibb.co/8rMZb8J"><img src="https://i.ibb.co/WknJ0KQ/Captura-de-pantalla-de-2020-08-28-11-34-00.png" alt="Captura-de-pantalla-de-2020-08-28-11-34-00" border="0"></a>
 
-Para entender mejor esto que estamos explicando, vamos a ir paso por paso repasando como se fue desarrollando este Modelo Frontend. Para eso vamos a usar de ejemplo a Usuario. Que explicando este componente, repetiremos con los demás como mencionamos antes.
+_resgister.component / Post_
 
+Como ya mencionamos antes este modulo usuario es el que el Post se llama Registrar, porque lo definimos asi, los demas van a llamarse cargar-[Nombre_del_modulo].component.
+Ya vimos el primer circuito completo para el GET, ahora vamos hacer lo mismo para el register llamando al model indicado y el servicio para el usuario. Asi podemos crear la vista que contenga un formulario para cargar los datos, mandarselo al API-REST y que el mismo haga el POST en la BBDD.
+
+<a href="https://ibb.co/K098DCs"><img src="https://i.ibb.co/GxVr9gM/Captura-de-pantalla-de-2020-08-28-11-52-18.png" alt="Captura-de-pantalla-de-2020-08-28-11-52-18" border="0"></a>
+
+_actualizar-usuario.component / Put_
+
+Ahora vamos a ver como actualizamos los datos en caso de que precisemos una modificación. 
+En el usuario.component encargado de listar los usuarios, cada fila de la tabla perteneciente a un objeto Usuario tiene en su ultima columna dos botones, el verde es el actualizar, al presionarlo genera un evento que cargar los datos de la lista y los manda al component.actualizar y automáticamente genera una vista que carga un formulario con los datos de el Usuario para hacer la modificación.
+Al aceptar la modificación de formulario, este manda el Usuario modificado al servicio que se encarga de enviarlo al API-REST para hacer la persistencia en la BBDD MongoDB. 
+
+<a href="https://ibb.co/jftVbmg"><img src="https://i.ibb.co/DWdGzh5/Captura-de-pantalla-de-2020-08-28-12-00-35.png" alt="Captura-de-pantalla-de-2020-08-28-12-00-35" border="0"></a>
+
+_Delete_
+
+Finalmente veremos el Delete. El mismo se encuentra en el usuario.component. Sabemos que la vista de este componente tiene dos botones, el boton rojo es encargado de generar el evernto para eliminar esa fila. Manadando el ID del usuario al servicio que se encarga que enviarselo al API-REST para su devida eliminacion de datos.
+
+```
+ borrarUsuario(usuario: Usuario) {
+    if (usuario._id === this._usuarioService.usuario._id) {
+      Swal.fire('No puede borrar usuario', 'No se puede borrar a si mismo...', 'error');
+      return;
+    }
+    Swal.fire({
+      title: ' Esta seguro?',
+      text: ' Esta a punto de borrar a ' + usuario.nombre,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6'
+    })
+      .then(borrar => {
+        if (borrar.value) {
+          this._usuarioService.borrarUsuario(usuario._id)
+            .subscribe(borrado => {
+              this.cargarUsuarios();
+            });
+        }
+      });
+  }
+```
+
+Es asi como se completa el circuito. Repasando toda la lógica necesaria para hacer un ABM.
+Esta logica la vamos a repetir en los demás módulos.
