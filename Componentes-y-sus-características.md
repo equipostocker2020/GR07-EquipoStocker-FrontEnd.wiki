@@ -50,6 +50,7 @@ Todo los **errores** son manejados tanto del lado del **Angular** como del **API
 
 <a href="https://ibb.co/8rMZb8J"><img src="https://i.ibb.co/WknJ0KQ/Captura-de-pantalla-de-2020-08-28-11-34-00.png" alt="Captura-de-pantalla-de-2020-08-28-11-34-00" border="0"></a>
 
+_**Components**/_
 _resgister.component / Post_
 
 Como ya mencionamos antes este modulo usuario es el que el **Post** se llama Registrar, porque lo definimos así, los demás van a llamarse **cargar-[Nombre_del_modulo].component**.
@@ -59,6 +60,7 @@ Todos los campos obligatorios del formulario y el mismo formulario son administr
 
 <a href="https://ibb.co/K098DCs"><img src="https://i.ibb.co/GxVr9gM/Captura-de-pantalla-de-2020-08-28-11-52-18.png" alt="Captura-de-pantalla-de-2020-08-28-11-52-18" border="0"></a>
 
+_**Components**/_
 _actualizar-usuario.component / Put_
 
 Ahora vamos a ver como actualizamos los datos en caso de que precisemos una modificación. 
