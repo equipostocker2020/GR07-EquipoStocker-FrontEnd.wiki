@@ -1,5 +1,5 @@
 En esta pagina vamos a explicar que es el **Login** y su importancia.
-Como vimos en la pagina **Circuito Frontend explicado** ya sabemos que disponemos de distintos Módulos como Cliente, Usuario, Proveedor y Producto. Y que cada uno de estos se pueden acceder desde el el navegador dependiendo la ruta al cual se le asigno a cada uno de estos módulos.
+Como vimos en la pagina **Circuito Frontend explicado** ya sabemos que disponemos de distintos Módulos como Cliente, Usuario, Proveedor, Producto y Pedido. Y que cada uno de estos se pueden acceder desde el el navegador dependiendo la ruta al cual se le asigno a cada uno de estos módulos.
 
 Bien pero ¿Que pasa si yo no creo un Usuario pero si creo los demás Módulos?
 Sonaría ilógico decir que no soy un usuario de la app pero puedo obtener datos, eliminarlos, crearlos y actualizarlos.
@@ -14,7 +14,7 @@ Así podremos entrar a la aplicación , pero ¿Como es que se nos habilitan las 
 Es simple, nuestra **API-REST** esta programada para que al momento de loguearnos verifique si el usuario existe. Sí el usuario existe procederá a darnos un **TOKEN**, este **TOKEN** es la llave que sirve para entrar a la aplicación, que en otras palabras mas técnicas... sirve para poder entrar cada funcionalidad de la aplicación, ya que cada funcionalidad precisa de un **TOKEN**. 
 Menos el Register, el Register es el único que no precisa de un **TOKEN** para funcionar.
 
-Entonces esa es la **seguridad** que tiene la aplicación, un **login** que al ser valido el **API-REST** nos dispone de un **TOKEN** y ya seriamos capaz de usar la app con normalidad.
+Entonces este es unos de los métodos de **seguridad** que tiene la aplicación, un **login** que al ser valido el **API-REST** nos dispone de un **TOKEN** y podrías entrar a la app sin problemas. Pero el segundo método de seguridad que veremos en el próximo capitulo son los **ROLES**.
 
 _Service_
 El servicio que usaremos es el de **usuario.service.ts** quien contiene el método indicado.
