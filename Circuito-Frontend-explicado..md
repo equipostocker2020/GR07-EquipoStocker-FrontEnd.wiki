@@ -24,7 +24,7 @@ _usuario.models_
 Cada Modulo va a tener un model con la siguiente nomenclatura:
 * **[Nombre_del_modulo].models.ts**:
 
-Bien una vez que ya tenemos la comunicación con el **backend** vamos a explicar que son los **Models**, estos son representaciones de cada uno de los documentos en la base de datos. Es decir que si tenemos un para usuarios, proveedores, productos y clientes. 
+Bien una vez que ya tenemos la comunicación con el **backend** vamos a explicar que son los **Models**, estos son representaciones de cada uno de los documentos en la base de datos. Es decir que si tenemos un para usuarios, proveedores, productos, clientes y pedidos. 
 ¿Y para que lo necesitamos? bueno en el paso siguiente vamos a importar estos **models** para el component adecuado e instanciamos ese método para pasarles los datos tanto del backend como el frontend, en esencia van a actuar como **ORM's**.
 
 <a href="https://ibb.co/StMLmwB"><img src="https://i.ibb.co/c6Zm8hQ/Captura-de-pantalla-de-2020-08-28-11-07-08.png" alt="Captura-de-pantalla-de-2020-08-28-11-07-08" border="0"></a>
@@ -35,7 +35,7 @@ _Usuario.component / Get_
 
 Ahora si, vamos a ir integrando los **models** necesarios y el **service** indicado para crear la lógica de la vista.
 Cada componente que creamos es una **vista** que va asociada al mismo.
-Antes de explicar tenemos que saber que cada modulo (usuarios, proveedores, productos y clientes) vamos a tener **tres componentes**.
+Antes de explicar tenemos que saber que cada modulo (usuarios, proveedores, productos, clientes y pedidos) vamos a tener **tres componentes**.
 
 * **[Nombre_del_modulo].component.ts**: En este componente vamos a listar los datos en una vista, usando en **GET** del API-REST.
 * **[Actualizar.Nombre_del_modulo.].component.ts**: En este componente vamos a actualizar datos en una vista, usando el **PUT** del API-REST.
