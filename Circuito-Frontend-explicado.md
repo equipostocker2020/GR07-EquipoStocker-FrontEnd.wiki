@@ -106,6 +106,35 @@ Finalmente veremos el **Delete**. El mismo se encuentra en el **usuario.componen
       });
   }
 ```
+Es necesario aclarar que la opcion delete fue removida de las ultimas versiones y fue remplazada por el cambio de **Estados**
+
+Los cambio de estados están presente la mayoría de los módulos, estos cambio de estado se componen de **Activo** e **Inactivo** en los módulos de proveedores, clientes y productos
+En el caso de pedido cuenta con los cambio de estados de **Preparación**, **Enviado** y **Cancelado**.
+
+Adoptamos esta forma de negar los datos por la razón de que al hacer **Delete** de un registro este se perderá y no tendremos un historial de datos en los módulos.
+Es por eso que la se utiliza el **Inactivo** y **Cancelado** para denegar los datos. En su contraparte del **Delete** que se encuentra en el modulo de usuarios.
+Toda esta funcionalidades depende podrán ser utilizados dependiendo del **Rol** asignado.
+
+Ejemplo de cambio de estado en el HTML de Clientes.
+```
+<td class="w200" *ngIf="this._usuarioService.usuario.role == 'ADMIN_ROLE' || this._usuarioService.usuario.role =='SALES_ROLE'">
+       <select [(ngModel)]="cliente.estado" name="role" class="form-control w140" (change)="cambiarEstado(cliente)">
+                                          <option value="ACTIVO">ACTIVO</option>
+                                          <option value="INACTIVO">INACTIVO</option>
+                                      </select>
+                            </td>
+```
+El mismo invoca al método **cambiarEstado(cliente)** que se le pasa el id del modelo en cuentión.
+
+```
+  cambiarEstado(cliente: Cliente){
+    this._clienteService.actualizarCliente(cliente)
+    .subscribe ((resp: any) => {
+    });
+  }
+```
+Este método se comunica con el **Servicio** pertinente haciendo la actualización de los estados.
+
 
 Es así como se completa el circuito. Repasando toda la lógica necesaria para hacer un **ABM**.
 Así se generan los demás módulos con sus respectivos archivos y rutas.
