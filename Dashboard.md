@@ -9,6 +9,7 @@ En el mismo disponemos de:
 * Resumen de Clientes: una lista de los Clientes generados.
 * Resumen de Proveedores: una lista de los proveedores generados.
 * Resumen de los Productos: una lista de los productos generados.
+* Resumen de los Peddidos: una lista de los pedidos generados.
 
 _Component_
 
