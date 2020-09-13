@@ -106,7 +106,10 @@ Finalmente veremos el **Delete**. El mismo se encuentra en el **usuario.componen
       });
   }
 ```
-Es necesario aclarar que la opcion delete fue removida de las ultimas versiones y fue remplazada por el cambio de **Estados**
+
+_Cambio de estados_
+
+Es necesario aclarar que la opción **Delete** fue removida de las ultimas versiones y fue remplazada por el cambio de **Estados**
 
 Los cambio de estados están presente la mayoría de los módulos, estos cambio de estado se componen de **Activo** e **Inactivo** en los módulos de proveedores, clientes y productos
 En el caso de pedido cuenta con los cambio de estados de **Preparación**, **Enviado** y **Cancelado**.
