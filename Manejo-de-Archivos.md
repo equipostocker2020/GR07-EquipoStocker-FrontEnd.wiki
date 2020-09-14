@@ -8,14 +8,14 @@ _Model_
 Primero a tener en cuenta es que cada **Modelo** que posea la funcionalidad de cargar imágenes tendrá en su modelo una validación de la misma. Los modelos con esta funcionalidad son usuario, cliente, proveedores y producto.
 Esta validación lo que hará es obtener el valor de la imagen y rápidamente preguntar si esta existe, si existe se pondrá en disposición, pero sino existe será seteada un **no-imagen** _(imagen por defecto en blanco)_.
 
-<a href="https://ibb.co/LdP6DZb"><img src="https://i.ibb.co/r2tMKwT/Captura-de-pantalla-de-2020-09-14-00-21-36.png" alt="Captura-de-pantalla-de-2020-09-14-00-21-36" border="0"></a>
+<a href="https://ibb.co/LpnST5V"><img src="https://i.ibb.co/zfGs3Jq/Captura-de-pantalla-de-2020-09-14-00-54-52.png" alt="Captura-de-pantalla-de-2020-09-14-00-54-52" border="0"></a>
 
 _Service_
 
 Creamos un servicio especifico para el **manejo de imágenes** llamado **file-upload.service.ts**, este es el encargado de **renderizar** la imágen en el formato adecuado para mandarcelo al **backend** y que el mismo pueda trabajar.
 
 
-<a href="https://ibb.co/J2xXzYw"><img src="https://i.ibb.co/FJsGBQL/Captura-de-pantalla-de-2020-09-14-00-24-38.png" alt="Captura-de-pantalla-de-2020-09-14-00-24-38" border="0"></a>
+<a href="https://ibb.co/RQ2P6r5"><img src="https://i.ibb.co/BTLj6W1/Captura-de-pantalla-de-2020-09-14-00-55-05.png" alt="Captura-de-pantalla-de-2020-09-14-00-55-05" border="0"></a>
 
 
 _Component_
