@@ -21,3 +21,5 @@ El proyecto Angular se deja disponible y consume directamente un API-REST, en es
 * [Roles](https://github.com/equipostocker2020/GR07-EquipoStocker-FrontEnd/wiki/Roles)
 * [Dashboard](https://github.com/equipostocker2020/GR07-EquipoStocker-FrontEnd/wiki/Dashboard) 
 * [Manejo de Archivos](https://github.com/equipostocker2020/GR07-EquipoStocker-FrontEnd/wiki/Manejo-de-Archivos)
+* [TestCases Stocker](https://docs.google.com/spreadsheets/d/e/2PACX-1vT9pxTeBTPdC1rvIK7RIDghn3pQ-NLlLDURB7MbSLyCEeywZj6cc_shcGajYUHHrnhRpcwcPB-84HhK/pubhtml)
+
